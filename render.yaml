@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: fusion-chess-online
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: ADMIN_CODE
+        sync: false
